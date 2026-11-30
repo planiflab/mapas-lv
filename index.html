@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luis Verdugo · Mapas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atlas de trabajo, directo, sin adornos: los mapas hablan
+   IDEA: una carpeta de láminas de un estudio de cartografía: índice numerado por proyecto, láminas grandes que se abren a pantalla completa
+   PICTURE: la lámina principal de cada proyecto a todo el ancho; el resto en grilla
+   COLOUR and TYPE: blanco puro, negro tinta, azul cobalto #1d4ed8 como único acento; Archivo 800 y 400
+   LAYOUT: portada con nombre enorme y datos de contacto; proyectos uno debajo del otro; lightbox */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1012);--ink:light-dark(#0b0b0c,#f1f1f2);--mute:light-dark(#5d6068,#9da1aa);--line:light-dark(#e3e4e8,#26282d);--card:light-dark(#f4f5f7,#17191c);--acc:light-dark(#1d4ed8,#7aa2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--acc)}
+.cover{border-bottom:1px solid var(--line)}
+.cover h1{font-size:clamp(44px,9vw,112px);font-weight:800;letter-spacing:-.035em;line-height:.92}
+.lead{font-size:clamp(18px,2vw,22px);max-width:40ch;margin:22px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;color:var(--mute);font-size:15px}
+.meta span{white-space:nowrap}
+.index{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.index a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:15px;font-weight:500}
+.index a:hover,.index a:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+.proj{border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 48px;align-items:end;margin-bottom:28px}
+.num{font-size:15px;font-weight:600;color:var(--acc)}
+.head h2{font-size:clamp(28px,3.6vw,44px);font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.head p{margin:0;color:var(--mute);max-width:62ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px}
+.stats b{font-size:clamp(24px,3vw,32px);font-weight:800;display:block;line-height:1;color:var(--ink)}
+.stats span{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.grid .wide{grid-column:1/-1}
+figure{margin:0}
+button.map{all:unset;cursor:zoom-in;display:block;background:var(--card);border:1px solid var(--line);padding:clamp(8px,1vw,14px);width:100%;box-sizing:border-box}
+button.map:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.map img{display:block;width:100%;height:auto}
+figcaption{padding:10px 2px 0}
+figcaption b{display:block;font-weight:600;font-size:16px}
+figcaption span{font-size:14px;color:var(--mute)}
+.cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 36px}
+.cv div{border-top:1px solid var(--line);padding:16px 0}
+.cv b{display:block;font-weight:600}
+.cv span{display:block;font-size:14px;color:var(--mute)}
+footer{background:var(--ink);color:var(--bg)}
+footer h2{font-size:clamp(28px,3.6vw,44px);font-weight:800}
+footer .meta{color:inherit;opacity:.85}
+#lb{position:fixed;inset:0;background:rgba(8,9,11,.94);display:none;flex-direction:column;z-index:10}
+#lb.on{display:flex}
+#lb .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 16px;color:#f1f1f2;font-size:15px}
+#lb .bar button{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;font-size:26px;color:#f1f1f2}
+#lb .bar button:focus-visible{outline:2px solid #7aa2ff}
+#lb .stage{flex:1;overflow:auto;display:grid;place-items:center;padding:8px}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+#lb.zoom img{max-width:none;max-height:none;cursor:zoom-out}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){button.map img{transition:transform .25s}button.map:hover img{transform:scale(1.012)}}
+</style>
+</head>
+<body>
+<header class="band cover"><div class="wrap">
+  <h1>Luis Alejandro<br>Verdugo</h1>
+  <p class="lead">Geógrafo y analista SIG. Mapas de cambio de uso del suelo, teledetección y cartografía temática hechos con QGIS, Google Earth Engine y Python.</p>
+  <div class="meta"><span>Mendoza, Argentina</span><span>luisverdug8@gmail.com</span><span>+54 261 240 3248</span><span>Español · Português · Inglés básico</span></div>
+  <nav class="index" id="index" aria-label="Proyectos"></nav>
+</div></header>
+
+<main id="projects"></main>
+
+<section class="band"><div class="wrap">
+  <h2 style="font-size:clamp(28px,3.6vw,44px);font-weight:800;margin-bottom:18px">Experiencia</h2>
+  <div class="cv">
+    <div><b>IADIZA-CONICET</b><span>abr. 2022 – actualidad</span>Monitoreo de degradación de tierras: análisis espacial, teledetección y líneas de base ambientales.</div>
+    <div><b>Municipalidad de Guaymallén · Catastro</b><span>sep. 2021 – mar. 2022</span>Técnico SIG. Relevamiento con dron DJI Phantom 4 de al menos 5 barrios y procesamiento en Pix4D.</div>
+    <div><b>Municipalidad de Godoy Cruz</b><span>mar. 2018 – oct. 2021</span>SIG y planificación territorial. Con mi equipo publicamos el visor del Observatorio Territorial, con más de 30 capas.</div>
+    <div><b>Universidad Nacional de Cuyo</b><span>2019 – actualidad</span>Jefe de Trabajos Prácticos de Sistemas de Información Geográfica y director del proyecto SIIP 80020240100477UN.</div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <h2>Contacto</h2>
+  <div class="meta"><span>luisverdug8@gmail.com</span><span>+54 261 240 3248</span><span>Mendoza, Argentina · disponible para reubicarme</span></div>
+</div></footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Mapa ampliado">
+  <div class="bar"><button id="prev" aria-label="Anterior">‹</button><span id="lbt"></span><span><button id="next" aria-label="Siguiente">›</button><button id="close" aria-label="Cerrar">×</button></span></div>
+  <div class="stage" id="stage"><img id="lbi" alt=""></div>
+</div>
+
+<script>
+{
+const P=[
+ {id:'cinturon-verde',t:'Cinturón Verde del Área Metropolitana de Mendoza',
+  d:'Delimitación y caracterización del cinturón hortícola que rodea al Gran Mendoza: coberturas de la tierra, área cultivada y avance urbano por quinquenio. Parte de la delimitación está publicada en la revista Andinas (FAUD-UNSJ).',
+  s:[],
+  m:[['cv-delimitacion','Delimitación del Cinturón Verde','Departamentos, distritos y límite preliminar sobre imagen satelital',1],
+     ['cv-avance-urbano','Avance urbano 2000–2015','Nuevas construcciones por quinquenio · IGN, ASTER GDEM2, trends.earth'],
+     ['cv-coberturas','Coberturas de la tierra','Urbano, cultivos y cuerpos de agua dentro del cinturón'],
+     ['cv-cultivada','Área cultivada','Superficie en cultivo dentro del límite tentativo']]},
+ {id:'cambio-de-uso',t:'Cambio de uso del suelo 2000–2024',
+  d:'Proyecto SIIP 80020240100477UN (UNCuyo), que dirijo. Analizamos con MapBiomas Argentina cómo cambió el cinturón entre 2000 y 2024 y armamos una clasificación propia para compararla. Resultados en curso.',
+  s:[['1.209 ha','de suelo agrícola pasaron a urbano'],['9','clases de cambio mapeadas'],['10 m','resolución de la clasificación propia']],
+  m:[['siip-cambios','Cambios de cobertura 2000 → 2024','Píxel a píxel, con superficie por clase · MapBiomas Argentina',1],
+     ['siip-clasificacion','Clasificación propia 2024','Random Forest en Google Earth Engine sobre Landsat 8/9 y Sentinel-2'],
+     ['siip-comparacion','Clasificación propia vs. MapBiomas','Comparación lado a lado, mismo recorte y año'],
+     ['siip-distritos','Conversión agrícola → urbano por distrito','Mapa coroplético y ranking de los distritos con más conversión',1]]},
+ {id:'brasil',t:'Agricultura familiar en el sudoeste de Paraná, Brasil',
+  d:'Cartografía en portugués hecha durante mi intercambio en la UNIOESTE (programa Move la América, 2025), junto a Maria Jimena Ale: cooperativas Coopafi, escuelas abastecidas y familias productoras, con datos del IBGE.',
+  s:[],
+  m:[['br-coopafis','Localização das Coopafis','Sudoeste do Paraná · base IBGE',1],
+     ['br-escolas','Instituições de ensino atendidas','Francisco Beltrão · mapa principal y localizadores'],
+     ['br-produtores','Famílias produtoras','Distancia y distribución de quienes entregan a la Coopafi']]},
+ {id:'escala-global',t:'Cartografía temática a escala global',
+  d:'Infografías cartográficas armadas en QGIS para el curso de doctorado Análisis Internacional (2026): mapas coropléticos y de símbolos proporcionales con gráficos integrados.',
+  s:[],
+  m:[['ia-gobiernos','Preparación de los gobiernos para la IA','Coroplético mundial con ranking',1],
+     ['ia-recursos','Recursos estratégicos para la IA','Símbolos por recurso y país',1]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const all=[];
+document.getElementById('index').innerHTML=P.map((p,i)=>`<a href="#${p.id}">${i+1}. ${esc(p.t.split(' 2000')[0].split(' del ')[0].split(' en el ')[0])}</a>`).join('');
+document.getElementById('projects').innerHTML=P.map((p,i)=>`<section class="band proj" id="${p.id}"><div class="wrap">
+ <div class="head"><div><div class="num">Proyecto ${i+1}</div><h2>${esc(p.t)}</h2></div><div><p>${esc(p.d)}</p>${p.s.length?`<div class="stats">${p.s.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`:''}</div></div>
+ <div class="grid">${p.m.map(m=>{const n=all.push(m)-1;return `<figure class="${m[3]?'wide':''}"><button class="map" data-n="${n}" aria-label="Ampliar: ${esc(m[1])}"><img src="${m[0]}${m[3]?'':'-th'}.jpg" alt="${esc(m[1])}" loading="lazy"></button><figcaption><b>${esc(m[1])}</b><span>${esc(m[2])}</span></figcaption></figure>`}).join('')}</div>
+</div></section>`).join('');
+const lb=document.getElementById('lb'),img=document.getElementById('lbi'),t=document.getElementById('lbt');
+let cur=0,last=null;
+const show=n=>{cur=(n+all.length)%all.length;const m=all[cur];img.src=`${m[0]}.jpg`;img.alt=m[1];t.textContent=m[1];lb.classList.remove('zoom')};
+document.addEventListener('click',e=>{const b=e.target.closest('button.map');if(b){last=b;show(+b.dataset.n);lb.classList.add('on');document.getElementById('close').focus()}});
+const close=()=>{lb.classList.remove('on');last&&last.focus()};
+document.getElementById('close').onclick=close;
+document.getElementById('prev').onclick=()=>show(cur-1);
+document.getElementById('next').onclick=()=>show(cur+1);
+img.onclick=()=>lb.classList.toggle('zoom');
+document.getElementById('stage').onclick=e=>{if(e.target.id==='stage')close()};
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+}
+</script>
+</body>
+</html>
