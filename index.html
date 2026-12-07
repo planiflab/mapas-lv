@@ -50,7 +50,23 @@ figcaption span{font-size:14px;color:var(--mute)}
 .cv div{border-top:1px solid var(--line);padding:16px 0}
 .cv b{display:block;font-weight:600}
 .cv span{display:block;font-size:14px;color:var(--mute)}
+.meta a{color:inherit;text-decoration:none;white-space:nowrap}
+.meta a:hover{color:var(--acc);text-decoration:underline}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);padding:11px 18px;font-size:15px;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover,.btn:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+.btn.pri:hover,.btn.pri:focus-visible{color:#fff;filter:brightness(1.1)}
+.kpi{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:34px}
+.kpi b{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1}
+.kpi span{font-size:14px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:13px;font-weight:500;padding:4px 10px;background:var(--card);border:1px solid var(--line)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 36px}
+.tools div{border-top:1px solid var(--line);padding:16px 0}
+.tools b{display:block;font-weight:600;color:var(--acc);margin-bottom:4px}
 footer{background:var(--ink);color:var(--bg)}
+footer a{color:inherit}
 footer h2{font-size:clamp(28px,3.6vw,44px);font-weight:800}
 footer .meta{color:inherit;opacity:.85}
 #lb{position:fixed;inset:0;background:rgba(8,9,11,.94);display:none;flex-direction:column;z-index:10}
@@ -69,7 +85,18 @@ footer .meta{color:inherit;opacity:.85}
 <header class="band cover"><div class="wrap">
   <h1>Luis Alejandro<br>Verdugo</h1>
   <p class="lead">Geógrafo y analista SIG. Mapas de cambio de uso del suelo, teledetección y cartografía temática hechos con QGIS, Google Earth Engine y Python.</p>
-  <div class="meta"><span>Mendoza, Argentina</span><span>luisverdug8@gmail.com</span><span>+54 261 240 3248</span><span>Español · Português · Inglés básico</span></div>
+  <div class="meta"><span>Mendoza, Argentina</span><a href="mailto:luisverdug8@gmail.com">luisverdug8@gmail.com</a><a href="https://wa.me/542612403248">+54 261 240 3248</a><span>Español · Português · Inglés básico</span></div>
+  <div class="cta">
+    <a class="btn pri" href="CV_Luis_Verdugo.pdf" download>Descargar CV (PDF)</a>
+    <a class="btn" href="CV_Luis_Verdugo_PT.pdf" download>CV em português</a>
+    <a class="btn" href="https://www.linkedin.com/in/luis-verdugo-03a55418b/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="kpi">
+    <div><b>8+ años</b><span>con SIG, desde 2018</span></div>
+    <div><b>2 países</b><span>Argentina · Brasil</span></div>
+    <div><b>4 proyectos</b><span>en este portfolio</span></div>
+    <div><b>3 idiomas</b><span>español · portugués · inglés técnico</span></div>
+  </div>
   <nav class="index" id="index" aria-label="Proyectos"></nav>
 </div></header>
 
@@ -85,9 +112,20 @@ footer .meta{color:inherit;opacity:.85}
   </div>
 </div></section>
 
+<section class="band" id="herramientas" style="border-top:1px solid var(--line)"><div class="wrap">
+  <h2 style="font-size:clamp(28px,3.6vw,44px);font-weight:800;margin-bottom:18px">Herramientas</h2>
+  <div class="tools">
+    <div><b>SIG</b>QGIS (avanzado), ArcGIS (ArcMap / ArcGIS Pro), edición vectorial, geoprocesamiento y cartografía temática</div>
+    <div><b>Bases de datos</b>PostgreSQL / PostGIS, SQL; diseño, carga y validación de geodatabases; control de calidad geométrico, topológico y de atributos</div>
+    <div><b>Teledetección</b>Google Earth Engine, Landsat, Sentinel-2, clasificación de coberturas y uso del suelo, MapBiomas</div>
+    <div><b>Drones y CAD</b>DJI Phantom 4 y procesamiento fotogramétrico en Pix4D; AutoCAD para planos técnicos</div>
+    <div><b>Automatización</b>Python (PyQGIS, GDAL, rasterio) para flujos de trabajo geoespaciales</div>
+  </div>
+</div></section>
+
 <footer class="band"><div class="wrap">
   <h2>Contacto</h2>
-  <div class="meta"><span>luisverdug8@gmail.com</span><span>+54 261 240 3248</span><span>Mendoza, Argentina · disponible para reubicarme</span></div>
+  <div class="meta"><a href="mailto:luisverdug8@gmail.com">luisverdug8@gmail.com</a><a href="https://wa.me/542612403248">+54 261 240 3248</a><a href="https://www.linkedin.com/in/luis-verdugo-03a55418b/" target="_blank" rel="noopener">LinkedIn</a><a href="CV_Luis_Verdugo.pdf" download>CV (PDF)</a><span>Mendoza, Argentina · disponible para reubicarme</span></div>
 </div></footer>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Mapa ampliado">
@@ -100,6 +138,7 @@ footer .meta{color:inherit;opacity:.85}
 const P=[
  {id:'cinturon-verde',t:'Cinturón Verde del Área Metropolitana de Mendoza',
   d:'Delimitación y caracterización del cinturón hortícola que rodea al Gran Mendoza: coberturas de la tierra, área cultivada y avance urbano por quinquenio. Parte de la delimitación está publicada en la revista Andinas (FAUD-UNSJ).',
+  g:['trends.earth','ASTER GDEM2','Datos IGN'],
   s:[],
   m:[['cv-delimitacion','Delimitación del Cinturón Verde','Departamentos, distritos y límite preliminar sobre imagen satelital',1],
      ['cv-avance-urbano','Avance urbano 2000–2015','Nuevas construcciones por quinquenio · IGN, ASTER GDEM2, trends.earth'],
@@ -107,6 +146,7 @@ const P=[
      ['cv-cultivada','Área cultivada','Superficie en cultivo dentro del límite tentativo']]},
  {id:'cambio-de-uso',t:'Cambio de uso del suelo 2000–2024',
   d:'Proyecto SIIP 80020240100477UN (UNCuyo), que dirijo. Analizamos con MapBiomas Argentina cómo cambió el cinturón entre 2000 y 2024 y armamos una clasificación propia para compararla. Resultados en curso.',
+  g:['Google Earth Engine','Random Forest','MapBiomas Argentina','Landsat 8/9','Sentinel-2'],
   s:[['1.209 ha','de suelo agrícola pasaron a urbano'],['9','clases de cambio mapeadas'],['10 m','resolución de la clasificación propia']],
   m:[['siip-cambios','Cambios de cobertura 2000 → 2024','Píxel a píxel, con superficie por clase · MapBiomas Argentina',1],
      ['siip-clasificacion','Clasificación propia 2024','Random Forest en Google Earth Engine sobre Landsat 8/9 y Sentinel-2'],
@@ -114,12 +154,14 @@ const P=[
      ['siip-distritos','Conversión agrícola → urbano por distrito','Mapa coroplético y ranking de los distritos con más conversión',1]]},
  {id:'brasil',t:'Agricultura familiar en el sudoeste de Paraná, Brasil',
   d:'Cartografía en portugués hecha durante mi intercambio en la UNIOESTE (programa Move la América, 2025), junto a Maria Jimena Ale: cooperativas Coopafi, escuelas abastecidas y familias productoras, con datos del IBGE.',
+  g:['Datos IBGE','Cartografía en portugués'],
   s:[],
   m:[['br-coopafis','Localização das Coopafis','Sudoeste do Paraná · base IBGE',1],
      ['br-escolas','Instituições de ensino atendidas','Francisco Beltrão · mapa principal y localizadores'],
      ['br-produtores','Famílias produtoras','Distancia y distribución de quienes entregan a la Coopafi']]},
  {id:'escala-global',t:'Cartografía temática a escala global',
   d:'Infografías cartográficas armadas en QGIS para el curso de doctorado Análisis Internacional (2026): mapas coropléticos y de símbolos proporcionales con gráficos integrados.',
+  g:['QGIS','Coropléticos','Símbolos proporcionales'],
   s:[],
   m:[['ia-gobiernos','Preparación de los gobiernos para la IA','Coroplético mundial con ranking',1],
      ['ia-recursos','Recursos estratégicos para la IA','Símbolos por recurso y país',1]]}
@@ -128,7 +170,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const all=[];
 document.getElementById('index').innerHTML=P.map((p,i)=>`<a href="#${p.id}">${i+1}. ${esc(p.t.split(' 2000')[0].split(' del ')[0].split(' en el ')[0])}</a>`).join('');
 document.getElementById('projects').innerHTML=P.map((p,i)=>`<section class="band proj" id="${p.id}"><div class="wrap">
- <div class="head"><div><div class="num">Proyecto ${i+1}</div><h2>${esc(p.t)}</h2></div><div><p>${esc(p.d)}</p>${p.s.length?`<div class="stats">${p.s.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`:''}</div></div>
+ <div class="head"><div><div class="num">Proyecto ${i+1}</div><h2>${esc(p.t)}</h2></div><div><p>${esc(p.d)}</p>${p.g?`<div class="tags">${p.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${p.s.length?`<div class="stats">${p.s.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`:''}</div></div>
  <div class="grid">${p.m.map(m=>{const n=all.push(m)-1;return `<figure class="${m[3]?'wide':''}"><button class="map" data-n="${n}" aria-label="Ampliar: ${esc(m[1])}"><img src="${m[0]}${m[3]?'':'-th'}.jpg" alt="${esc(m[1])}" loading="lazy"></button><figcaption><b>${esc(m[1])}</b><span>${esc(m[2])}</span></figcaption></figure>`}).join('')}</div>
 </div></section>`).join('');
 const lb=document.getElementById('lb'),img=document.getElementById('lbi'),t=document.getElementById('lbt');
