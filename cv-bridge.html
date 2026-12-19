@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>CV</title></head>
+<body>
+<script>
+// Pasa el CV publicado en este portfolio a la ventana de postulacion que abrio esta pagina.
+(async () => {
+  const allowed = ['CV_Luis_Verdugo.pdf', 'CV_Luis_Verdugo_PT.pdf'];
+  const f = new URLSearchParams(location.search).get('f');
+  if (!allowed.includes(f)) return;
+  if (!window.opener) { location.replace(f); return; }
+  const blob = await (await fetch(f, { cache: 'no-store' })).blob();
+  window.opener.postMessage({ cvblob: blob, name: f }, '*');
+  setTimeout(() => window.close(), 500);
+})();
+</script>
+</body></html>
