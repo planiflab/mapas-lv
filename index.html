@@ -184,8 +184,8 @@ const cmp=document.getElementById('cmp'),x=document.getElementById('x');x.addEve
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let t0=null;const sweep=ts=>{t0??=ts;const p=(ts-t0)/2200;if(p<1){cmp.style.setProperty('--x',(50+28*Math.sin(p*Math.PI*2)*(1-p))+'%');requestAnimationFrame(sweep)}};setTimeout(()=>requestAnimationFrame(sweep),700)}
 const ro2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro2.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.getElementById('tools').innerHTML=TOOLS.map(t=>`<div class="rv"><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join('');
-}
 document.querySelectorAll('.rv').forEach(el=>ro2.observe(el));
+}
 </script>
 <script src="lb.js"></script>
 </body>
