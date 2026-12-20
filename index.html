@@ -4,264 +4,189 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luis Verdugo · Mapas</title>
-<meta name="claude:search" content="Portfolio de mapas de un geógrafo y analista SIG: proyectos de cambio de uso del suelo, teledetección y cartografía temática con láminas ampliables. Diseño oscuro con acento grafito y amarillo, barra de navegación fija, línea de tiempo de experiencia y herramientas.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Luis Verdugo · Portfolio SIG</title>
+<meta name="claude:search" content="Propuesta de portfolio SIG que combina una portada negra con comparador deslizante de dos clasificaciones del mismo territorio, tres bloques de lo que resuelve (datos, análisis y visualización) y un recorrido tipo story map donde el mapa queda fijo y cambia al bajar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lb.css">
 <style>
-/* Grafito y amarillo, Space Grotesk */
-:root{color-scheme:dark;--bg:#18191c;--bg2:#1e2024;--card:#24262b;--ink:#f5f5f0;--mute:#a7a9a3;--line:#33363c;--acc:#ffd60a;--acc2:#ffffff;--grad:linear-gradient(100deg,#ffd60a,#ffb703);--on:#18191c}
-:root[data-theme=light]{color-scheme:light;--bg:#f6f5ef;--bg2:#eeece4;--card:#ffffff;--ink:#18191c;--mute:#5c5e58;--line:#dedbd0;--acc:#a16207;--acc2:#18191c;--grad:linear-gradient(100deg,#ca8a04,#b45309);--on:#ffffff}
+:root{color-scheme:dark;--bg:#050506;--card:#111114;--ink:#f5f5f7;--mute:#9a9aa3;--line:#232328;--pink:#e8177c;--lime:#9be15d;--vio:#7b6fd6}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
-a{color:var(--acc)}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
-.eyebrow::before{content:"";width:22px;height:2px;background:var(--grad)}
-.h2{font-size:clamp(32px,4.4vw,56px);font-weight:700;letter-spacing:-.03em;margin:12px 0 28px}
-/* nav */
-nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav.top .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
-nav.top .logo{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.02em;margin-right:auto;white-space:nowrap}
-nav.top .logo i{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-nav.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav.top .links a{color:var(--mute);text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:999px;white-space:nowrap}
-nav.top .links a:hover,nav.top .links a:focus-visible{color:var(--ink);background:var(--card);outline:none}
-#theme{all:unset;cursor:pointer;width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:999px;font-size:18px;flex:none;color:var(--ink)}
-#theme:focus-visible{outline:2px solid var(--acc)}
-@media(max-width:700px){nav.top .links{display:none}}
-/* hero */
-.hero{position:relative;overflow:hidden;padding-top:clamp(40px,6vw,88px)}
-.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:60vw;height:60vw;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc2) 22%,transparent),transparent);pointer-events:none}
-.hero .wrap{position:relative}
-.hero .top-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(46px,8vw,104px);font-weight:700;letter-spacing:-.045em;line-height:.92;margin-top:18px}
-.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(18px,2vw,22px);max-width:42ch;margin:24px 0 0;color:var(--mute)}
-.lead b{color:var(--ink);font-weight:600}
-.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:var(--mute);font-size:15px}
-.meta a{color:inherit;text-decoration:none;white-space:nowrap}
-.meta a:hover{color:var(--acc)}
-.meta span{white-space:nowrap}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);padding:12px 20px;border-radius:999px;font-size:15px;font-weight:600;transition:transform .15s,border-color .15s}
-.btn.pri{background:var(--grad);border-color:transparent;color:var(--on)}
-.btn:hover,.btn:focus-visible{transform:translateY(-2px);border-color:var(--acc);outline:none}
-.visual{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;border:1px solid var(--line);transform:rotate(2deg);box-shadow:0 30px 80px -30px color-mix(in srgb,var(--acc2) 45%,transparent)}
-.visual img{width:100%;height:100%;object-fit:cover;display:block}
-.visual .chip{position:absolute;left:14px;bottom:14px;right:14px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:13px;color:var(--mute)}
-.visual .chip b{display:block;color:var(--ink);font-size:14px}
-.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(40px,6vw,72px)}
-.kpi div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
-.kpi b{display:block;font-size:clamp(26px,3.2vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4px}
-.kpi span{font-size:14px;color:var(--mute)}
-.index{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.index a{text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500}
-.index a span{color:var(--acc);font-weight:700;margin-right:6px}
-.index a:hover,.index a:focus-visible{border-color:var(--acc);outline:none}
-@media(max-width:860px){.hero .top-grid{grid-template-columns:minmax(0,1fr)}.visual{max-width:440px;transform:rotate(1.5deg)}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* proyectos */
-.proj{border-top:1px solid var(--line)}
-.proj:nth-child(even){background:var(--bg2)}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px 56px;align-items:end;margin-bottom:32px}
-.num{font-size:clamp(56px,7vw,96px);font-weight:700;letter-spacing:-.05em;line-height:.85;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.head h2{font-size:clamp(28px,3.6vw,46px);font-weight:700;letter-spacing:-.03em;margin-top:12px}
-.head p{margin:0;color:var(--mute);max-width:62ch}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.tags span{font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--acc2) 12%,transparent);color:var(--acc2);border:1px solid color-mix(in srgb,var(--acc2) 30%,transparent)}
-.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
-.stats b{font-size:clamp(24px,2.6vw,32px);font-weight:700;display:block;line-height:1;color:var(--acc);letter-spacing:-.02em}
-.stats span{font-size:13px;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,24px)}
-.grid .wide{grid-column:1/-1}
-figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
-figure:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 24px 50px -28px color-mix(in srgb,var(--acc) 50%,transparent)}
-button.map{all:unset;cursor:zoom-in;display:block;background:#fff;width:100%;box-sizing:border-box;padding:clamp(6px,.8vw,12px);position:relative}
-button.map::after{content:"⤢ Ampliar";position:absolute;top:12px;right:12px;background:#0b1016cc;color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;opacity:0;transition:opacity .2s}
-figure:hover button.map::after,button.map:focus-visible::after{opacity:1}
-button.map:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2{margin:0;line-height:1;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+/* portada comparador */
+.cmp{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#fff;touch-action:pan-y;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 50%;pointer-events:none}
+.cmp .b{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#050506;pointer-events:none}
+.cmp .knob{position:absolute;top:58%;left:var(--x,50%);transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#050506;color:#fff;display:grid;place-items:center;font-size:22px;pointer-events:none;box-shadow:0 8px 30px #0006}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .lab{position:absolute;bottom:22px;font-size:13px;font-weight:700;letter-spacing:.02em;background:#050506;color:#fff;padding:7px 12px;border-radius:999px;pointer-events:none}
+.cmp .l1{left:16px}.cmp .l2{right:16px}
+.over{position:absolute;left:0;top:0;bottom:0;width:min(42%,600px);background:#050506;padding:clamp(24px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.over>*{pointer-events:auto}
+.over h1{font-size:clamp(52px,8vw,120px);font-weight:900;letter-spacing:-.05em;line-height:.88}
+.over p{font-size:clamp(17px,1.6vw,21px);color:#c9c9cf;max-width:30ch;margin:22px 0 0}
+.hint{margin-top:26px;font-size:14px;color:var(--mute)}
+.hint b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px;border-radius:999px;border:1px solid #3a3a40;color:#fff;background:#0b0b0d}
+.btn.pri{background:#fff;color:#050506;border-color:#fff}
+.btn:hover,.btn:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+@media(max-width:820px){.over{order:-1}.cmp{height:auto;min-height:0;display:flex;flex-direction:column;background:var(--bg)}.over{position:relative;width:100%;background:none}.stage{position:relative;aspect-ratio:992/939;background:#fff}.cmp img{object-position:50% 50%}}
+@media(min-width:821px){.stage{position:absolute;inset:0 0 0 min(42%,600px)}}
+.stage{overflow:hidden}
+/* bloques */
+.band{padding:clamp(56px,8vw,120px) 0;border-top:1px solid var(--line)}
+.big{font-size:clamp(36px,5.4vw,76px);font-weight:900;letter-spacing:-.045em;line-height:.95;margin-bottom:clamp(28px,4vw,48px)}
+.big span{color:var(--pink)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.facts div{padding:22px 18px 0 0}
+.facts b{display:block;font-size:clamp(34px,4.6vw,64px);font-weight:900;letter-spacing:-.05em;line-height:1}
+.facts span{color:var(--mute);font-size:14px}
+.proj{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,64px);padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--line)}
+.proj .n{font-size:14px;font-weight:700;color:var(--pink)}
+.proj h3{font-size:clamp(26px,3vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.02;margin:10px 0 14px}
+.proj p{color:var(--mute);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chips span{font-size:13px;font-weight:500;padding:5px 11px;border-radius:999px;border:1px solid var(--line)}
+.st{display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:20px}
+.st b{display:block;font-size:30px;font-weight:900;color:var(--lime);letter-spacing:-.03em;line-height:1}
+.st span{font-size:13px;color:var(--mute)}
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.maps .w{grid-column:1/-1}
+button.map{all:unset;cursor:zoom-in;display:block;background:#fff;border-radius:14px;overflow:hidden;padding:8px;box-sizing:border-box;width:100%;transition:transform .2s}
+button.map:hover{transform:scale(1.015)}
+button.map:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 button.map img{display:block;width:100%;height:auto}
-figcaption{padding:14px 18px 16px}
-figcaption b{display:block;font-weight:600;font-size:16px}
-figcaption span{font-size:14px;color:var(--mute)}
-/* visor */
-.visor .frame{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
-.visor iframe{display:block;width:100%;height:clamp(420px,72vh,720px);border:0;background:#fff}
-.visor .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:14px 4px 0;font-size:14px;color:var(--mute)}
-.visor .foot b{color:var(--ink);font-weight:600}
-/* experiencia */
-.tl{position:relative;display:grid;gap:14px;padding-left:28px}
-.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--grad);border-radius:2px}
-.tl div{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
-.tl div::before{content:"";position:absolute;left:-28px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
-.tl b{display:block;font-weight:600;font-size:17px}
-.tl span{display:inline-block;font-size:13px;font-weight:600;color:var(--acc2);margin:2px 0 6px}
-.tl p{margin:0;color:var(--mute)}
-/* herramientas */
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.tools div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;color:var(--mute)}
-.tools b{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);margin-bottom:6px;font-size:17px}
-.tools b::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--grad)}
-/* footer */
-footer{border-top:1px solid var(--line);background:radial-gradient(80% 120% at 0% 100%,color-mix(in srgb,var(--acc) 14%,transparent),transparent),var(--bg2)}
-footer h2{font-size:clamp(36px,6vw,80px);font-weight:700;letter-spacing:-.04em}
-footer h2 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-/* lightbox */
-#lb{position:fixed;inset:0;background:rgba(8,9,11,.95);display:none;flex-direction:column;z-index:10}
-#lb.on{display:flex}
-#lb .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 16px;color:#f1f1f2;font-size:15px}
-#lb .bar button{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;font-size:26px;color:#f1f1f2}
-#lb .bar button:focus-visible{outline:2px solid #ffd60a}
-#lb .stage{flex:1;overflow:auto;display:grid;place-items:center;padding:8px}
-#lb img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
-#lb.zoom img{max-width:none;max-height:none;cursor:zoom-out}
-@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}}
-/* aparición al hacer scroll */
+.cap{font-size:13px;color:var(--mute);margin:8px 2px 0}
+.exp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.exp div{border-top:1px solid var(--line);padding:18px 0}
+.exp b{display:block;font-size:18px}
+.exp i{display:block;font-style:normal;color:var(--lime);font-size:14px;font-weight:700;margin:2px 0 6px}
+.exp p{margin:0;color:var(--mute)}
+footer{padding:clamp(56px,8vw,120px) 0;border-top:1px solid var(--line)}
+@media(max-width:760px){.proj,.exp{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.maps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){button.map{transition:none}}
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);border-top:1px solid var(--line)}
+.steps{padding:12vh 0 30vh}
+.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .4s}
+.step.on{opacity:1}
+.step .k{font-size:14px;font-weight:700;color:var(--acc)}
+.step h2{font-size:clamp(30px,3.6vw,48px);font-weight:900;letter-spacing:-.035em;margin:10px 0 14px}
+.step h3{font-size:clamp(22px,2.2vw,28px);font-weight:700;letter-spacing:-.02em;margin:0 0 8px}
+.step p{margin:0;color:var(--mute);max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:13px;font-weight:500;padding:4px 11px;border-radius:999px;background:var(--card)}
+.st{display:flex;flex-wrap:wrap;gap:14px 30px;margin-top:18px}
+.st b{display:block;font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1;color:var(--acc)}
+.st span{font-size:13px;color:var(--mute)}
+.sticky{position:sticky;top:0;height:100svh;display:grid;place-items:center;padding:4vh 0}
+.view{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;background:var(--card)}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;opacity:0;transform:scale(1.04);transition:opacity .6s,transform 1.2s}
+.view img.on{opacity:1;transform:none}
+.view button{position:absolute;right:14px;bottom:14px;all:unset;position:absolute;right:14px;bottom:14px;cursor:pointer;background:#fff;color:#050506;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px}
+.view button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.cap{position:absolute;left:14px;top:14px;background:#050506e6;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;max-width:70%}
+@media(max-width:820px){.story{grid-template-columns:minmax(0,1fr)}.sticky{order:-1;height:48svh;top:0;z-index:2;background:var(--bg);padding:8px 0}.steps{padding:4vh 0 20vh}.step{min-height:64vh}.blocks{grid-template-columns:minmax(0,1fr)}}
+
+.over .who{font-weight:700;font-size:15px;color:var(--mute);margin-bottom:18px}
+.over .who b{color:var(--ink)}
+.over h1.claim{font-size:clamp(38px,4.6vw,72px);font-weight:900;letter-spacing:-.045em;line-height:.95}
+.over h1.claim em{font-style:normal;color:var(--pink)}
+.blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.blocks div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .25s,border-color .25s}
+.blocks div:hover{transform:translateY(-4px);border-color:var(--pink)}
+.blocks b{display:block;font-size:26px;font-weight:900;letter-spacing:-.03em}
+.blocks i{display:block;font-style:normal;color:var(--lime);font-weight:700;font-size:14px;margin:4px 0 10px}
+.blocks p{margin:0;color:var(--mute)}
+.step .k{color:var(--pink)}.st b{color:var(--lime)}
+.chips span{background:none;border:1px solid var(--line)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.tools div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--mute)}
+.tools b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
 .rv{opacity:1}
-@media(prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}.js .rv.in{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){figure,figure:hover,.btn:hover{transform:none;transition:none}}
+@media(prefers-reduced-motion:no-preference){.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}}
+@media(max-width:820px){.blocks{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<nav class="top" aria-label="Secciones"><div class="wrap">
-  <a class="logo" href="#inicio">Luis Verdugo <i>· Mapas</i></a>
-  <div class="links"><a href="#proyectos">Proyectos</a><a href="#visor">Visor</a><a href="#experiencia">Experiencia</a><a href="#herramientas">Herramientas</a><a href="#contacto">Contacto</a></div>
-  <button id="theme" aria-label="Cambiar entre modo claro y oscuro">☾</button>
-</div></nav>
-
-<header class="band hero" id="inicio"><div class="wrap top-grid">
-  <div>
-    <div class="eyebrow">Geógrafo · Analista SIG</div>
-    <h1>Luis Alejandro<br><span>Verdugo</span></h1>
-    <p class="lead">Hago <b>mapas de cambio de uso del suelo, teledetección y cartografía temática</b> con QGIS, Google Earth Engine y Python.</p>
-    <div class="meta"><span>Mendoza, Argentina</span><a href="mailto:luisverdug8@gmail.com">luisverdug8@gmail.com</a><a href="https://wa.me/5492612403248">+54 9 261 240 3248</a><span>Español · Português · Inglés básico</span></div>
-    <div class="cta">
-      <a class="btn pri" href="CV_Luis_Verdugo.pdf" download>↓ Descargar CV (PDF)</a>
-      <a class="btn" href="CV_Luis_Verdugo_PT.pdf" download>CV em português</a>
-      <a class="btn" href="https://www.linkedin.com/in/luis-verdugo-03a55418b/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    </div>
+<header class="cmp" id="cmp">
+  <div class="stage">
+    <img class="a" src="cmp-propia.jpg" alt="Clasificación propia 2024 del Cinturón Verde (Random Forest)">
+    <img class="b" src="cmp-mapbiomas.jpg" alt="MapBiomas Argentina 2024 del Cinturón Verde">
+    <div class="line"></div><div class="knob" aria-hidden="true">⇆</div>
+    <span class="lab l1">Mi clasificación · 10 m</span><span class="lab l2">MapBiomas · 30 m</span>
+    <input type="range" id="x" min="0" max="100" value="50" aria-label="Deslizar para comparar las dos clasificaciones">
   </div>
-  <div class="visual"><img src="hero-mapa.jpg" alt="Detalle de la clasificación propia de cobertura del suelo 2024 del Cinturón Verde de Mendoza"><div class="chip"><b>Clasificación propia 2024</b>Random Forest · Landsat 8/9 y Sentinel-2 · 10 m</div></div>
-</div>
-<div class="wrap">
-  <div class="kpi">
-    <div><b>8+ años</b><span>con SIG, desde 2018</span></div>
-    <div><b>2 países</b><span>Argentina · Brasil</span></div>
-    <div><b>4 proyectos</b><span>en este portfolio</span></div>
-    <div><b>3 idiomas</b><span>español · portugués · inglés técnico</span></div>
+  <div class="over">
+    <div class="who"><b>Luis Alejandro Verdugo</b> · Geógrafo y analista SIG · Mendoza</div>
+    <h1 class="claim">Datos espaciales <em>de punta a punta</em>: de la base de datos al mapa publicado.</h1>
+    <div class="hint"><b>Arrastrá la línea</b> para comparar mi clasificación 2024 del Cinturón Verde de Mendoza con MapBiomas.</div>
+    <div class="cta"><a class="btn pri" href="CV_Luis_Verdugo.pdf" download>Descargar CV</a><a class="btn" href="CV_Luis_Verdugo_PT.pdf" download>CV em português</a><a class="btn" href="https://www.linkedin.com/in/luis-verdugo-03a55418b/" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
-  <nav class="index" id="index" aria-label="Proyectos"></nav>
-</div></header>
+</header>
 
-<main id="proyectos"><div id="projects"></div></main>
-
-<section class="band visor" id="visor" style="border-top:1px solid var(--line)"><div class="wrap">
-  <div class="head rv"><div><div class="eyebrow">Visor web</div><h2>Visor territorial interactivo</h2></div><div><p>Visor de mapas web hecho con Leaflet: proyectos georreferenciados con buscador, filtros por categoría y capas de detalle que se cargan al elegir cada proyecto.</p><div class="tags"><span>Leaflet</span><span>GeoJSON</span><span>JavaScript</span></div></div></div>
-  <div class="frame rv"><iframe src="https://apacheta-cartografia.github.io/visor.html" title="Visor territorial desarrollado para consultora Apacheta" loading="lazy" allow="fullscreen"></iframe></div>
-  <div class="foot"><b>Desarrollado para consultora Apacheta</b><a href="https://apacheta-cartografia.github.io/visor.html" target="_blank" rel="noopener">Abrir el visor en pantalla completa ↗</a></div>
+<section class="band"><div class="wrap">
+  <h2 class="big rv">Lo que resuelvo, <span>de los datos al mapa.</span></h2>
+  <div class="blocks">
+    <div class="rv"><b>Datos</b><i>PostgreSQL / PostGIS · SQL</i><p>Diseño, carga y validación de geodatabases, con control de calidad geométrico, topológico y de atributos.</p></div>
+    <div class="rv"><b>Análisis</b><i>Python · Google Earth Engine</i><p>Clasificación de coberturas con Random Forest sobre Landsat y Sentinel-2, y flujos automatizados con PyQGIS, GDAL y rasterio.</p></div>
+    <div class="rv"><b>Visualización</b><i>QGIS · Leaflet · visores web</i><p>Cartografía temática y visores web, como el del Observatorio Territorial de Godoy Cruz, con más de 30 capas.</p></div>
+  </div>
+  
+  <div class="facts rv" style="margin-top:clamp(32px,5vw,56px)"><div><b>8+</b><span>años con SIG, desde 2018</span></div><div><b>1.209 ha</b><span>agrícolas que pasaron a urbano, 2000–2024</span></div><div><b>2</b><span>países: Argentina y Brasil</span></div><div><b>3</b><span>idiomas: español, portugués, inglés técnico</span></div></div>
 </div></section>
 
-<section class="band" id="experiencia" style="border-top:1px solid var(--line)"><div class="wrap">
-  <div class="eyebrow">Trayectoria</div><h2 class="h2">Experiencia</h2>
-  <div class="tl">
-    <div class="rv"><b>Universidad Nacional de Cuyo</b><span>2019 – actualidad</span><p>Jefe de Trabajos Prácticos de Sistemas de Información Geográfica y director del proyecto SIIP 80020240100477UN.</p></div>
-    <div class="rv"><b>IADIZA-CONICET</b><span>abr. 2022 – nov. 2025</span><p>Monitoreo de degradación de tierras: análisis espacial, teledetección y líneas de base ambientales.</p></div>
-    <div class="rv"><b>Municipalidad de Guaymallén · Catastro</b><span>sep. 2021 – mar. 2022</span><p>Técnico SIG. Relevamiento con dron DJI Phantom 4 de al menos 5 barrios y procesamiento en Pix4D.</p></div>
-    <div class="rv"><b>Municipalidad de Godoy Cruz</b><span>mar. 2018 – oct. 2021</span><p>SIG y planificación territorial. Con mi equipo publicamos el visor del Observatorio Territorial, con más de 30 capas.</p></div>
-  </div>
-</div></section>
+<section class="wrap story">
+  <div class="steps" id="steps"></div>
+  <div class="sticky"><div class="view" id="view"><span class="cap" id="cap"></span><button id="zoom">Ver en grande</button></div></div>
+</section>
 
-<section class="band" id="herramientas" style="border-top:1px solid var(--line)"><div class="wrap">
-  <div class="eyebrow">Stack</div><h2 class="h2">Herramientas</h2>
-  <div class="tools">
-    <div class="rv"><b>SIG</b>QGIS (avanzado), ArcGIS (ArcMap / ArcGIS Pro), edición vectorial, geoprocesamiento y cartografía temática</div>
-    <div class="rv"><b>Bases de datos</b>PostgreSQL / PostGIS, SQL; diseño, carga y validación de geodatabases; control de calidad geométrico, topológico y de atributos</div>
-    <div class="rv"><b>Teledetección</b>Google Earth Engine, Landsat, Sentinel-2, clasificación de coberturas y uso del suelo, MapBiomas</div>
-    <div class="rv"><b>Drones y CAD</b>DJI Phantom 4 y procesamiento fotogramétrico en Pix4D; AutoCAD para planos técnicos</div>
-    <div class="rv"><b>Automatización</b>Python (PyQGIS, GDAL, rasterio) para flujos de trabajo geoespaciales</div>
-  </div>
-</div></section>
 
-<footer class="band" id="contacto"><div class="wrap">
-  <div class="eyebrow">Contacto</div>
-  <h2 style="margin-top:12px">¿Hablamos de <span>mapas</span>?</h2>
-  <div class="cta">
-    <a class="btn pri" href="mailto:luisverdug8@gmail.com">luisverdug8@gmail.com</a>
-    <a class="btn" href="https://wa.me/5492612403248">WhatsApp +54 9 261 240 3248</a>
-    <a class="btn" href="https://www.linkedin.com/in/luis-verdugo-03a55418b/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a class="btn" href="CV_Luis_Verdugo.pdf" download>CV (PDF)</a>
-  </div>
-  <div class="meta"><span>Mendoza, Argentina · disponible para reubicarme</span></div>
+<section class="band" id="visor"><div class="wrap">
+  <h2 class="big rv">Visor territorial <span>interactivo</span></h2>
+  <p class="rv" style="color:var(--mute);max-width:62ch;margin:-12px 0 24px">Visor de mapas web hecho con Leaflet: proyectos georreferenciados con buscador, filtros por categoría y capas de detalle que se cargan al elegir cada proyecto. Desarrollado para consultora Apacheta.</p>
+  <div class="rv" style="border:1px solid var(--line);border-radius:18px;overflow:hidden"><iframe src="https://apacheta-cartografia.github.io/visor.html" title="Visor territorial desarrollado para consultora Apacheta" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:clamp(420px,72vh,720px);border:0;background:#fff"></iframe></div>
+  <p style="margin-top:12px"><a href="https://apacheta-cartografia.github.io/visor.html" target="_blank" rel="noopener" style="color:var(--lime);font-weight:700">Abrir el visor en pantalla completa ↗</a></p>
+</div></section>
+<section class="band"><div class="wrap"><h2 class="big">Experiencia</h2><div class="exp" id="exp"></div></div></section>
+<section class="band"><div class="wrap"><h2 class="big">Herramientas</h2><div class="tools" id="tools"></div></div></section>
+
+<footer><div class="wrap">
+  <h2 class="big">¿Hablamos de <span>datos espaciales</span>?</h2>
+  <div class="cta"><a class="btn pri" href="mailto:luisverdug8@gmail.com">luisverdug8@gmail.com</a><a class="btn" href="https://wa.me/5492612403248">WhatsApp +54 9 261 240 3248</a><a class="btn" href="https://www.linkedin.com/in/luis-verdugo-03a55418b/" target="_blank" rel="noopener">LinkedIn</a></div>
+  <p style="color:var(--mute);margin-top:20px">Mendoza, Argentina · Español · Português · Inglés básico · disponible para reubicarme</p>
 </div></footer>
 
-<div id="lb" role="dialog" aria-modal="true" aria-label="Mapa ampliado">
-  <div class="bar"><button id="prev" aria-label="Anterior">‹</button><span id="lbt"></span><span><button id="next" aria-label="Siguiente">›</button><button id="close" aria-label="Cerrar">×</button></span></div>
-  <div class="stage" id="stage"><img id="lbi" alt=""></div>
-</div>
-
+<script src="data.js"></script>
 <script>
 {
-const P=[
- {id:'cinturon-verde',t:'Cinturón Verde del Área Metropolitana de Mendoza',
-  d:'Delimitación y caracterización del cinturón hortícola que rodea al Gran Mendoza: coberturas de la tierra, área cultivada y avance urbano por quinquenio. Parte de la delimitación está publicada en la revista Andinas (FAUD-UNSJ).',
-  g:['trends.earth','ASTER GDEM2','Datos IGN'],
-  s:[],
-  m:[['cv-delimitacion','Delimitación del Cinturón Verde','Departamentos, distritos y límite preliminar sobre imagen satelital',1],
-     ['cv-avance-urbano','Avance urbano 2000–2015','Nuevas construcciones por quinquenio · IGN, ASTER GDEM2, trends.earth'],
-     ['cv-coberturas','Coberturas de la tierra','Urbano, cultivos y cuerpos de agua dentro del cinturón'],
-     ['cv-cultivada','Área cultivada','Superficie en cultivo dentro del límite tentativo']]},
- {id:'cambio-de-uso',t:'Cambio de uso del suelo 2000–2024',
-  d:'Proyecto SIIP 80020240100477UN (UNCuyo), que dirijo. Analizamos con MapBiomas Argentina cómo cambió el cinturón entre 2000 y 2024 y armamos una clasificación propia para compararla. Resultados en curso.',
-  g:['Google Earth Engine','Random Forest','MapBiomas Argentina','Landsat 8/9','Sentinel-2'],
-  s:[['1.209 ha','de suelo agrícola pasaron a urbano'],['9','clases de cambio mapeadas'],['10 m','resolución de la clasificación propia']],
-  m:[['siip-cambios','Cambios de cobertura 2000 → 2024','Píxel a píxel, con superficie por clase · MapBiomas Argentina',1],
-     ['siip-clasificacion','Clasificación propia 2024','Random Forest en Google Earth Engine sobre Landsat 8/9 y Sentinel-2'],
-     ['siip-comparacion','Clasificación propia vs. MapBiomas','Comparación lado a lado, mismo recorte y año'],
-     ['siip-distritos','Conversión agrícola → urbano por distrito','Mapa coroplético y ranking de los distritos con más conversión',1]]},
- {id:'brasil',t:'Agricultura familiar en el sudoeste de Paraná, Brasil',
-  d:'Cartografía en portugués hecha durante mi intercambio en la UNIOESTE (programa Move la América, 2025), junto a Maria Jimena Ale: cooperativas Coopafi, escuelas abastecidas y familias productoras, con datos del IBGE.',
-  g:['Datos IBGE','Cartografía en portugués'],
-  s:[],
-  m:[['br-coopafis','Localização das Coopafis','Sudoeste do Paraná · base IBGE',1],
-     ['br-escolas','Instituições de ensino atendidas','Francisco Beltrão · mapa principal y localizadores'],
-     ['br-produtores','Famílias produtoras','Distancia y distribución de quienes entregan a la Coopafi']]},
- {id:'escala-global',t:'Cartografía temática a escala global',
-  d:'Infografías cartográficas armadas en QGIS para el curso de doctorado Análisis Internacional (2026): mapas coropléticos y de símbolos proporcionales con gráficos integrados.',
-  g:['QGIS','Coropléticos','Símbolos proporcionales'],
-  s:[],
-  m:[['ia-gobiernos','Preparación de los gobiernos para la IA','Coroplético mundial con ranking',1],
-     ['ia-recursos','Recursos estratégicos para la IA','Símbolos por recurso y país',1]]}
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const all=[];
-document.getElementById('index').innerHTML=P.map((p,i)=>`<a href="#${p.id}"><span>0${i+1}</span>${esc(p.t.split(' 2000')[0].split(' del ')[0].split(' en el ')[0])}</a>`).join('');
-document.getElementById('projects').innerHTML=P.map((p,i)=>`<section class="band proj" id="${p.id}"><div class="wrap">
- <div class="head rv"><div><div class="num">0${i+1}</div><h2>${esc(p.t)}</h2></div><div><p>${esc(p.d)}</p>${p.g?`<div class="tags">${p.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${p.s.length?`<div class="stats">${p.s.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`:''}</div></div>
- <div class="grid">${p.m.map(m=>{const n=all.push(m)-1;return `<figure class="rv ${m[3]?'wide':''}"><button class="map" data-n="${n}" aria-label="Ampliar: ${esc(m[1])}"><img src="${m[0]}${m[3]?'':'-th'}.jpg" alt="${esc(m[1])}" loading="lazy"></button><figcaption><b>${esc(m[1])}</b><span>${esc(m[2])}</span></figcaption></figure>`}).join('')}</div>
-</div></section>`).join('');
-const lb=document.getElementById('lb'),img=document.getElementById('lbi'),t=document.getElementById('lbt');
-let cur=0,last=null;
-const show=n=>{cur=(n+all.length)%all.length;const m=all[cur];img.src=`${m[0]}.jpg`;img.alt=m[1];t.textContent=m[1];lb.classList.remove('zoom')};
-document.addEventListener('click',e=>{const b=e.target.closest('button.map');if(b){last=b;show(+b.dataset.n);lb.classList.add('on');document.getElementById('close').focus()}});
-const close=()=>{lb.classList.remove('on');last&&last.focus()};
-document.getElementById('close').onclick=close;
-document.getElementById('prev').onclick=()=>show(cur-1);
-document.getElementById('next').onclick=()=>show(cur+1);
-img.onclick=()=>lb.classList.toggle('zoom');
-document.getElementById('stage').onclick=e=>{if(e.target.id==='stage')close()};
-document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+window.ALL=[];
+let html='';
+P.forEach((p,i)=>p.m.forEach((m,j)=>{const n=ALL.push(m)-1;
+ html+=`<div class="step" data-n="${n}">${j===0?`<div class="k">Proyecto ${i+1} de ${P.length}</div><h2>${esc(p.t)}</h2><p>${esc(p.d)}</p><div class="chips">${p.g.map(g=>`<span>${esc(g)}</span>`).join('')}</div>${p.s.length?`<div class="st">${p.s.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div>`:''}`:`<div class="k">${esc(p.t)}</div><h3 style="margin-top:10px">${esc(m[1])}</h3><p>${esc(m[2])}</p>`}</div>`}));
+document.getElementById('steps').innerHTML=html;
+const view=document.getElementById('view'),cap=document.getElementById('cap');
+view.insertAdjacentHTML('afterbegin',ALL.map((m,n)=>`<img data-n="${n}" src="${m[0]}${n<2?'':'-th'}.jpg" data-full="${m[0]}.jpg" alt="${esc(m[1])}" ${n<2?'':'loading="lazy"'}>`).join(''));
+const imgs=[...view.querySelectorAll('img')];let cur=-1;
+const go=n=>{if(n===cur)return;cur=n;imgs.forEach(im=>im.classList.toggle('on',+im.dataset.n===n));const im=imgs[n];if(!im.dataset.up){im.dataset.up=1;im.src=im.dataset.full}cap.textContent=ALL[n][1];document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.n===n))};
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)go(+e.target.dataset.n)}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.step').forEach(s=>so.observe(s));
+go(0);
+document.getElementById('zoom').addEventListener('click',()=>{const b=document.createElement('button');b.className='map';b.dataset.n=cur;b.hidden=true;document.body.append(b);b.click();b.remove()});
+document.getElementById('exp').innerHTML=EXP.map(e=>`<div class="rv"><b>${esc(e[0])}</b><i>${esc(e[1])}</i><p>${esc(e[2])}</p></div>`).join('');
 document.documentElement.classList.add('js');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const root=document.documentElement,saved=localStorage.getItem('tema');
-if(saved)root.dataset.theme=saved;
-document.getElementById('theme').onclick=()=>{const n=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=n;localStorage.setItem('tema',n)};
+const cmp=document.getElementById('cmp'),x=document.getElementById('x');x.addEventListener('input',()=>cmp.style.setProperty('--x',x.value+'%'));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let t0=null;const sweep=ts=>{t0??=ts;const p=(ts-t0)/2200;if(p<1){cmp.style.setProperty('--x',(50+28*Math.sin(p*Math.PI*2)*(1-p))+'%');requestAnimationFrame(sweep)}};setTimeout(()=>requestAnimationFrame(sweep),700)}
+const ro2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro2.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.getElementById('tools').innerHTML=TOOLS.map(t=>`<div class="rv"><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join('');
 }
+document.querySelectorAll('.rv').forEach(el=>ro2.observe(el));
 </script>
+<script src="lb.js"></script>
 </body>
 </html>

@@ -1,0 +1,42 @@
+/* datos compartidos por las tres propuestas */
+window.P=[
+ {id:'cinturon-verde',t:'Cinturón Verde del Área Metropolitana de Mendoza',
+  d:'Delimitación y caracterización del cinturón hortícola que rodea al Gran Mendoza: coberturas de la tierra, área cultivada y avance urbano por quinquenio. Parte de la delimitación está publicada en la revista Andinas (FAUD-UNSJ).',
+  g:['trends.earth','ASTER GDEM2','Datos IGN'],
+  s:[],
+  m:[['cv-delimitacion','Delimitación del Cinturón Verde','Departamentos, distritos y límite preliminar sobre imagen satelital',1],
+     ['cv-avance-urbano','Avance urbano 2000–2015','Nuevas construcciones por quinquenio · IGN, ASTER GDEM2, trends.earth'],
+     ['cv-coberturas','Coberturas de la tierra','Urbano, cultivos y cuerpos de agua dentro del cinturón'],
+     ['cv-cultivada','Área cultivada','Superficie en cultivo dentro del límite tentativo']]},
+ {id:'cambio-de-uso',t:'Cambio de uso del suelo 2000–2024',
+  d:'Proyecto SIIP 80020240100477UN (UNCuyo), que dirijo. Analizamos con MapBiomas Argentina cómo cambió el cinturón entre 2000 y 2024 y armamos una clasificación propia para compararla. Resultados en curso.',
+  g:['Google Earth Engine','Random Forest','MapBiomas Argentina','Landsat 8/9','Sentinel-2'],
+  s:[['1.209 ha','de suelo agrícola pasaron a urbano'],['9','clases de cambio mapeadas'],['10 m','resolución de la clasificación propia']],
+  m:[['siip-cambios','Cambios de cobertura 2000 → 2024','Píxel a píxel, con superficie por clase · MapBiomas Argentina',1],
+     ['siip-clasificacion','Clasificación propia 2024','Random Forest en Google Earth Engine sobre Landsat 8/9 y Sentinel-2'],
+     ['siip-comparacion','Clasificación propia vs. MapBiomas','Comparación lado a lado, mismo recorte y año'],
+     ['siip-distritos','Conversión agrícola → urbano por distrito','Mapa coroplético y ranking de los distritos con más conversión',1]]},
+ {id:'brasil',t:'Agricultura familiar en el sudoeste de Paraná, Brasil',
+  d:'Cartografía en portugués hecha durante mi intercambio en la UNIOESTE (programa Move la América, 2025), junto a Maria Jimena Ale: cooperativas Coopafi, escuelas abastecidas y familias productoras, con datos del IBGE.',
+  g:['Datos IBGE','Cartografía en portugués'],
+  s:[],
+  m:[['br-coopafis','Localização das Coopafis','Sudoeste do Paraná · base IBGE',1],
+     ['br-escolas','Instituições de ensino atendidas','Francisco Beltrão · mapa principal y localizadores'],
+     ['br-produtores','Famílias produtoras','Distancia y distribución de quienes entregan a la Coopafi']]},
+ {id:'escala-global',t:'Cartografía temática a escala global',
+  d:'Infografías cartográficas armadas en QGIS para el curso de doctorado Análisis Internacional (2026): mapas coropléticos y de símbolos proporcionales con gráficos integrados.',
+  g:['QGIS','Coropléticos','Símbolos proporcionales'],
+  s:[],
+  m:[['ia-gobiernos','Preparación de los gobiernos para la IA','Coroplético mundial con ranking',1],
+     ['ia-recursos','Recursos estratégicos para la IA','Símbolos por recurso y país',1]]}
+];
+window.esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+window.EXP=[['Universidad Nacional de Cuyo','2019 – actualidad','Jefe de Trabajos Prácticos de Sistemas de Información Geográfica y director del proyecto SIIP 80020240100477UN.'],
+['IADIZA-CONICET','abr. 2022 – nov. 2025','Monitoreo de degradación de tierras: análisis espacial, teledetección y líneas de base ambientales.'],
+['Municipalidad de Guaymallén · Catastro','sep. 2021 – mar. 2022','Técnico SIG. Relevamiento con dron DJI Phantom 4 de al menos 5 barrios y procesamiento en Pix4D.'],
+['Municipalidad de Godoy Cruz','mar. 2018 – oct. 2021','SIG y planificación territorial. Con mi equipo publicamos el visor del Observatorio Territorial, con más de 30 capas.']];
+window.TOOLS=[['SIG','QGIS (avanzado), ArcGIS (ArcMap / ArcGIS Pro), edición vectorial, geoprocesamiento y cartografía temática'],
+['Bases de datos','PostgreSQL / PostGIS, SQL; diseño, carga y validación de geodatabases; control de calidad geométrico, topológico y de atributos'],
+['Teledetección','Google Earth Engine, Landsat, Sentinel-2, clasificación de coberturas y uso del suelo, MapBiomas'],
+['Drones y CAD','DJI Phantom 4 y procesamiento fotogramétrico en Pix4D; AutoCAD para planos técnicos'],
+['Automatización','Python (PyQGIS, GDAL, rasterio) para flujos de trabajo geoespaciales']];
